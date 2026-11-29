@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Libre_Baskerville, Source_Sans_3 } from "next/font/google";
+import Script from "next/script";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -71,6 +72,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Google tag (GA4 property "Celeste Environmental").
+const GOOGLE_TAG_ID = "GTM-P5T8XCDW";
+
 export const viewport: Viewport = {
   themeColor: siteConfig.backgroundColor,
   colorScheme: "light",
@@ -88,6 +92,15 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
+        <Script
+          src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
       </body>
     </html>
   );
