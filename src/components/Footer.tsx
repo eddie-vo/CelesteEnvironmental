@@ -92,7 +92,7 @@ export function Footer() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <p>© {new Date().getFullYear()} Celeste Hedequist Environmental</p>
+          <p>© {new Date().getFullYear()} Celeste Hedequist Environmental. Website by <a href="https://eddievo.co" target="_blank" rel="noopener" className="underline underline-offset-2 transition-opacity hover:opacity-80">Eddie Vo Company</a></p>
           <p>Reporting with care for people and place.</p>
         </div>
       </div>
